@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Agent Chat</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+    <style>
+      :root {
+        --n-0: #ffffff;
+        --n-10: #f8f9fa;
+        --n-20: #f1f3f4;
+        --n-30: #e8eaed;
+        --n-40: #dadce0;
+        --n-50: #bdc1c6;
+        --n-60: #9aa0a6;
+        --n-70: #80868b;
+        --n-80: #5f6368;
+        --n-90: #3c4043;
+        --n-100: #202124;
+        --p-0: #e8f0fe;
+        --p-10: #d2e3fc;
+        --p-20: #aecbfa;
+        --p-30: #8ab4f8;
+        --p-40: #669df6;
+        --p-50: #4285f4;
+        --p-60: #1a73e8;
+        --p-70: #1967d2;
+        --p-80: #185abc;
+        --p-90: #174ea6;
+        --p-100: #174ea6;
+        --error-40: #ee675c;
+        --success-40: #81c995;
+        --warning-40: #fdd663;
+        --bb-grid-size: 4px;
+        font-family: 'Inter', system-ui, -apple-system, sans-serif;
+        color: var(--n-100);
+        background: var(--n-10);
+      }
+
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+
+      body {
+        height: 100vh;
+        overflow: hidden;
+      }
+
+      #root {
+        height: 100vh;
+      }
+
+      ::-webkit-scrollbar { width: 6px; }
+      ::-webkit-scrollbar-track { background: transparent; }
+      ::-webkit-scrollbar-thumb { background: var(--n-40); border-radius: 3px; }
+      ::-webkit-scrollbar-thumb:hover { background: var(--n-50); }
+    </style>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Todo Planner"
+  short_description: "将复杂目标拆成有顺序、可确认、可推进的待办执行计划。"
+  default_prompt: "Use $todo-planner to turn a user request into an ordered todo list and pause for confirmation before each next step."

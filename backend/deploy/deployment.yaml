@@ -1,0 +1,96 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: a2ui-agent
+  namespace: agent
+  labels:
+    app: a2ui-agent
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: a2ui-agent
+  template:
+    metadata:
+      labels:
+        app: a2ui-agent
+    spec:
+      serviceAccountName: agent-sandboxclaim-manager
+      containers:
+        - name: agent
+          image: agent:v0.1
+          ports:
+            - containerPort: 8080
+              protocol: TCP
+          env:
+            - name: PORT
+              value: "8080"
+            - name: SESSION_DIR
+              value: /app/data/sessions
+            - name: WORKSPACE_DIR
+              value: /app/data/workspace
+            - name: OPENAI_API_KEY
+              valueFrom:
+                secretKeyRef:
+                  name: a2ui-agent-secret
+                  key: openai-api-key
+            - name: OPENAI_MODEL
+              valueFrom:
+                secretKeyRef:
+                  name: a2ui-agent-secret
+                  key: openai-model
+                  optional: true
+            - name: OPENAI_BASE_URL
+              valueFrom:
+                secretKeyRef:
+                  name: a2ui-agent-secret
+                  key: openai-base-url
+                  optional: true
+            - name: OPENAI_BY_AZURE
+              valueFrom:
+                secretKeyRef:
+                  name: a2ui-agent-secret
+                  key: openai-by-azure
+                  optional: true
+            - name: SANDBOX_API_URL
+              value: "http://sandbox-router-svc.agent-sandbox.svc.cluster.local:8080"
+            - name: SANDBOX_TEMPLATE
+              value: "python-runtime-sandbox"
+            - name: SANDBOX_NAMESPACE
+              value: "agent-sandbox"
+          resources:
+            requests:
+              cpu: 100m
+              memory: 256Mi
+            limits:
+              cpu: "1"
+              memory: 512Mi
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: a2ui-agent-svc
+  namespace: agent
+  labels:
+    app: a2ui-agent
+spec:
+  selector:
+    app: a2ui-agent
+  ports:
+    - port: 8080
+      targetPort: 8080
+      protocol: TCP
+      nodePort: 30081
+  type: NodePort
+---
+apiVersion: v1
+kind: Secret
+metadata:
+  name: a2ui-agent-secret
+  namespace: agent
+type: Opaque
+stringData:
+  openai-api-key: "a5ea5cf495e6419abc9a95905fb5e6ce.F13fu4a18IgHy9Gp"
+  openai-model: "glm-4.7"
+  openai-base-url: "https://open.bigmodel.cn/api/paas/v4/"
+

@@ -1,0 +1,25 @@
+package model
+
+import (
+	"context"
+	"log"
+	"os"
+
+	"github.com/cloudwego/eino-ext/components/model/openai"
+	"github.com/cloudwego/eino/components/model"
+)
+
+func NewGPTModel() model.ToolCallingChatModel {
+	cm, err := openai.NewChatModel(context.Background(), &openai.ChatModelConfig{
+		APIKey:  os.Getenv("OPENAI_API_KEY"),
+		Model:   os.Getenv("OPENAI_MODEL"),
+		BaseURL: os.Getenv("OPENAI_BASE_URL"),
+		ByAzure: func() bool {
+			return os.Getenv("OPENAI_BY_AZURE") == "true"
+		}(),
+	})
+	if err != nil {
+		log.Fatalf("openai.NewChatModel failed: %v", err)
+	}
+	return cm
+}
